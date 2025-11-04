@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Modul Interaktif</title>
+    <link rel="stylesheet" href="tuangala.css">
+<body>
+    <header>
+        <div class="logo">E-Modul Interaktif</div>
+        <nav>
+            <ul>
+                <li><a href="#" id="dashboard-link" class="active">Dashboard</a></li>
+                <li><a href="#" id="modul-ajar-link">Modul Ajar</a></li>
+                <li><a href="#" id="bahan-ajar-link">Bahan Ajar</a></li>
+                <li><a href="#" id="lkpd-link">LKPD</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="dashboard" class="content active">
+            <h2>Dashboard</h2>
+            <p>Selamat datang di e-modul interaktif. Ini adalah halaman utama untuk navigasi dan ringkasan.</p>
+            <p>Gunakan menu di atas untuk mengakses modul lainnya.</p>
+        </div>
+        <div id="modul-ajar" class="content">
+            <h2>Modul Ajar</h2>
+            <p>Di sini Anda dapat mengakses modul pembelajaran interaktif. Klik pada tautan berikut untuk memulai:</p>
+            <ul>
+                <li><a href="#">Modul 1: Pengantar</a></li>
+                <li><a href="#">Modul 2: Dasar-Dasar</a></li>
+                <li><a href="#">Modul 3: Lanjutan</a></li>
+            </ul>
+        </div>
+        <div id="bahan-ajar" class="content">
+            <h2>Bahan Ajar</h2>
+            <p>Bahan ajar tambahan untuk mendukung pembelajaran. Unduh file berikut:</p>
+            <ul>
+                <li><a href="#">Bahan Ajar 1 (PDF)</a></li>
+                <li><a href="#">Bahan Ajar 2 (Video)</a></li>
+                <li><a href="#">Bahan Ajar 3 (PPT)</a></li>
+            </ul>
+        </div>
+        <div id="lkpd" class="content">
+            <h2>LKPD (Lembar Kerja Peserta Didik)</h2>
+            <p>Latihan praktis untuk menguji pemahaman Anda. Isi dan kirim LKPD berikut:</p>
+            <ul>
+                <li><a href="#">LKPD 1: Latihan Dasar</a></li>
+                <li><a href="#">LKPD 2: Kasus Studi</a></li>
+                <li><a href="#">LKPD 3: Proyek Akhir</a></li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 E-Modul Interaktif. Dibuat dengan desain minimalis.</p>
+    </footer>
+
+    <script>
+        // JavaScript untuk Interaktivitas Menu
+        const links = document.querySelectorAll('nav ul li a');
+        const contents = document.querySelectorAll('.content');
+
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hapus class active dari semua link dan content
+                links.forEach(l => l.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                
+                // Tambahkan class active ke link yang diklik
+                this.classList.add('active');
+                
+                // Tampilkan content yang sesuai
+                const targetId = this.id.replace('-link', '');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
